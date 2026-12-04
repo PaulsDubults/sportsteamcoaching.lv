@@ -23,7 +23,7 @@ export default function AboutCoach() {
           >
             <div className="aspect-[4/5] rounded-3xl overflow-hidden bg-primary/10 relative">
               <img
-                src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/69ad590a694c7cbbc67f1570/16be46856_Screenshot2026-03-08at131725.png"
+                src="/janis-dubults.png"
                 alt="Jānis Dubults — koučs"
                 className="w-full h-full object-cover"
               />
