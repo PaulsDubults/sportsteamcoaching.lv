@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
-import { Phone, Mail, Send, CheckCircle2, Loader2 } from 'lucide-react';
+import { Phone, Mail, Linkedin, Send, CheckCircle2, Loader2 } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 export default function ContactSection() {
@@ -62,6 +62,16 @@ export default function ContactSection() {
                 <div>
                   <p className="text-sm text-white/50">E-pasts</p>
                   <p className="text-lg font-semibold text-white">janisdubults73@inbox.lv</p>
+                </div>
+              </a>
+
+              <a href="https://www.linkedin.com/in/j%C4%81nis-dubults-285244317/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
+                <div className="w-14 h-14 rounded-2xl bg-white/10 flex items-center justify-center group-hover:bg-accent/20 transition-colors">
+                  <Linkedin className="w-6 h-6 text-accent" />
+                </div>
+                <div>
+                  <p className="text-sm text-white/50">LinkedIn</p>
+                  <p className="text-lg font-semibold text-white">Jānis Dubults</p>
                 </div>
               </a>
             </div>
