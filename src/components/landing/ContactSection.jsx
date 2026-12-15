@@ -4,26 +4,33 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Phone, Mail, Linkedin, Send, CheckCircle2, Loader2 } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
+import { sendToEmail } from '@/lib/formsubmit';
 
 export default function ContactSection() {
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setSending(true);
-
-    await base44.integrations.Core.SendEmail({
-      to: 'janisdubults73@inbox.lv',
-      subject: `Jauns pieteikums no ${form.name}`,
-      body: `Vārds: ${form.name}\nE-pasts: ${form.email}\nTālrunis: ${form.phone}\n\nZiņojums:\n${form.message}`,
-    });
-
+    setError(false);
+    try {
+      await sendToEmail('janisdubults73@inbox.lv', {
+        _subject: `Jauns pieteikums no ${form.name}`,
+        _replyto: form.email,
+        Vārds: form.name,
+        'E-pasts': form.email,
+        Tālrunis: form.phone,
+        Ziņojums: form.message,
+      });
+      setSent(true);
+      setForm({ name: '', email: '', phone: '', message: '' });
+    } catch {
+      setError(true);
+    }
     setSending(false);
-    setSent(true);
-    setForm({ name: '', email: '', phone: '', message: '' });
   };
 
   return (
@@ -147,6 +154,12 @@ export default function ContactSection() {
                     className="bg-white/5 border-white/10 text-white placeholder:text-white/30 rounded-xl focus:border-accent min-h-[120px]"
                   />
                 </div>
+
+                {error && (
+                  <p role="alert" className="text-sm text-white bg-red-500/20 border border-red-300/30 rounded-xl px-4 py-3">
+                    Neizdevās nosūtīt pieteikumu. Lūdzu, rakstiet uz janisdubults73@inbox.lv vai zvaniet 26521261.
+                  </p>
+                )}
 
                 <Button
                   type="submit"
